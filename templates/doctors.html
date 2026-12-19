@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Doctor | GramaCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f8f3;
+            color: #263b2b;
+        }
+
+        header {
+            background: #167a45;
+            color: white;
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 16px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd8ce;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 12px 22px;
+            background: #167a45;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .doctor-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+            border-left: 5px solid #167a45;
+        }
+
+        .doctor-card h2 {
+            color: #167a45;
+            margin-top: 0;
+        }
+
+        .doctor-card p {
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .availability {
+            font-weight: bold;
+            color: #167a45;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        a {
+            color: #167a45;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🩺 Find a Doctor</h1>
+    <p>GramaCare – Your Health, Our Priority</p>
+</header>
+
+<div class="container">
+
+    <a class="back" href="/">← Back to Home</a>
+
+    <div class="search-box">
+        <h2>Find Doctors Near You</h2>
+
+        <form method="GET" action="/doctors">
+            <input
+                type="text"
+                name="village"
+                placeholder="Enter your village name"
+                value="{{ village }}"
+            >
+            <button type="submit">Search Doctors</button>
+        </form>
+    </div>
+
+    {% if doctors %}
+        {% for doctor in doctors %}
+        <div class="doctor-card">
+
+            <h2>👨‍⚕️ Dr. {{ doctor.name }}</h2>
+
+            <p><strong>Specialization:</strong>
+                {{ doctor.specialization }}</p>
+
+            <p><strong>Qualification:</strong>
+                {{ doctor.qualification }}</p>
+
+            <p><strong>Village:</strong>
+                {{ doctor.village }}</p>
+
+            <p><strong>Visiting Date:</strong>
+                {{ doctor.visiting_date or "Not updated" }}</p>
+
+            <p><strong>Visiting Time:</strong>
+                {{ doctor.visiting_time or "Not updated" }}</p>
+
+            <p class="availability">
+                Availability: {{ doctor.availability }}
+            </p>
+
+            <p><strong>Contact:</strong>
+                <a href="tel:{{ doctor.phone }}">
+                    {{ doctor.phone }}
+                </a>
+            </p>
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="empty">
+            <h3>No approved doctor profiles found.</h3>
+            <p>Please check again later or try another village.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

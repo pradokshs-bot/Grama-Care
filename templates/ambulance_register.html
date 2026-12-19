@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambulance Driver Registration - GramaCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f8f5;
+            color: #26352e;
+        }
+
+        header {
+            background: #16865d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #16865d;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #16865d;
+            box-shadow: 0 0 4px rgba(22,134,93,0.25);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #16865d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #106b49;
+        }
+
+        .consent {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .consent input {
+            width: auto;
+            margin-top: 3px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            color: #16865d;
+            text-decoration: none;
+        }
+
+        .section-title {
+            margin-top: 28px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e1ebe5;
+            color: #16865d;
+        }
+
+        .info {
+            background: #eaf6ef;
+            padding: 13px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .password-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>GramaCare</h1>
+    <p>Ambulance Driver Registration</p>
+</header>
+
+<div class="container">
+
+    <div class="form-box">
+
+        <h2>Register as an Ambulance Driver</h2>
+
+        <p>Enter your details to join the GramaCare ambulance directory.</p>
+
+        <form method="POST" action="/ambulance/register">
+
+            <!-- DRIVER DETAILS -->
+
+            <h3 class="section-title">Driver Details</h3>
+
+            <label>Driver Name *</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter full name"
+                maxlength="100"
+                required
+            >
+
+            <label>Mobile Number *</label>
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter 10-digit mobile number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <label>Village / Town *</label>
+            <input
+                type="text"
+                name="village"
+                placeholder="Enter village or town"
+                maxlength="150"
+                required
+            >
+
+            <!-- AMBULANCE DETAILS -->
+
+            <h3 class="section-title">Ambulance Details</h3>
+
+            <label>Ambulance Vehicle Number</label>
+            <input
+                type="text"
+                name="vehicle_number"
+                placeholder="Example: KA17AB1234"
+                maxlength="30"
+            >
+
+            <label>Ambulance Type *</label>
+            <select name="ambulance_type" required>
+                <option value="">Select ambulance type</option>
+                <option value="Basic Life Support">Basic Life Support</option>
+                <option value="Advanced Life Support">Advanced Life Support</option>
+                <option value="Patient Transport">Patient Transport</option>
+            </select>
+
+            <label>Availability *</label>
+            <select name="availability" required>
+                <option value="Available">Available</option>
+                <option value="Unavailable">Unavailable</option>
+            </select>
+
+            <!-- LOGIN DETAILS -->
+
+            <h3 class="section-title">Create Your Login Account</h3>
+
+            <div class="info">
+                Create a username and password. After admin approval,
+                you can log in to GramaCare and control your live
+                location sharing from your driver dashboard.
+            </div>
+
+            <label>Username *</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Create a username"
+                minlength="4"
+                maxlength="30"
+                pattern="[A-Za-z0-9_]{4,30}"
+                title="Use 4–30 letters, numbers or underscores."
+                autocomplete="username"
+                required
+            >
+
+            <label>Password *</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+            >
+
+            <p class="password-note">
+                Password must contain at least 8 characters.
+            </p>
+
+            <label>Confirm Password *</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Enter your password again"
+                minlength="8"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+            >
+
+            <!-- CONSENT -->
+
+            <label class="consent">
+                <input
+                    type="checkbox"
+                    name="consent"
+                    value="yes"
+                    required
+                >
+
+                <span>
+                    I agree to share my name, mobile number and village
+                    publicly in the GramaCare ambulance directory after
+                    admin verification. I also understand that GPS
+                    location will be shared only when I manually start
+                    location sharing from my driver dashboard.
+                </span>
+            </label>
+
+            <button type="submit">
+                Submit Registration
+            </button>
+
+        </form>
+
+        <a href="/" class="back">← Back to Home</a>
+
+    </div>
+
+</div>
+
+<script>
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm_password");
+
+    function validatePasswords() {
+        if (confirmPassword.value !== password.value) {
+            confirmPassword.setCustomValidity("Passwords do not match.");
+        } else {
+            confirmPassword.setCustomValidity("");
+        }
+    }
+
+    password.addEventListener("input", validatePasswords);
+    confirmPassword.addEventListener("input", validatePasswords);
+</script>
+
+</body>
+</html>

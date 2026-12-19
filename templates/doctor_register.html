@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Registration | GramaCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f0f7f4;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px #00000012;
+        }
+
+        h1 {
+            text-align: center;
+            color: #16865d;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #16865d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #106b49;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #16865d;
+            text-decoration: none;
+        }
+
+        .info {
+            background: #e8f5ee;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 18px;
+            color: #286448;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .section-title {
+            margin-top: 28px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f5ee;
+            color: #16865d;
+        }
+
+        .small-note {
+            font-size: 13px;
+            text-align: left;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Doctor Registration</h1>
+
+    <p>Join GramaCare and help rural communities access healthcare.</p>
+
+    <form method="POST" action="/doctor/register">
+
+        <h3 class="section-title">Personal and Professional Details</h3>
+
+        <label>Doctor Name</label>
+        <input type="text" name="name"
+               placeholder="Enter full name" required>
+
+        <label>Specialization</label>
+        <select name="specialization" required>
+            <option value="">Select specialization</option>
+            <option>General Physician</option>
+            <option>Pediatrician</option>
+            <option>Dentist</option>
+            <option>Eye Specialist</option>
+            <option>Gynecologist</option>
+            <option>Cardiologist</option>
+            <option>Dermatologist</option>
+            <option>Other</option>
+        </select>
+
+        <label>Qualification</label>
+        <input type="text" name="qualification"
+               placeholder="Example: MBBS" required>
+
+        <label>Medical Registration Number</label>
+        <input type="text" name="registration_number"
+               placeholder="Enter registration number" required>
+
+        <label>Contact Number</label>
+        <input type="tel" name="phone"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               placeholder="10-digit mobile number" required>
+
+        <label>Home Village / Town</label>
+        <input type="text" name="village"
+               placeholder="Enter village or town" required>
+
+        <label>Current Availability</label>
+        <select name="availability" required>
+            <option value="">Select availability</option>
+            <option value="Available">Available</option>
+            <option value="Not Available">Not Available</option>
+        </select>
+
+        <label>Visiting Date</label>
+        <input type="date" name="visiting_date" required>
+
+        <label>Visiting Time</label>
+        <input type="time" name="visiting_time" required>
+
+        <h3 class="section-title">Create Doctor Login Account</h3>
+
+        <label>Username</label>
+        <input type="text"
+               name="username"
+               minlength="4"
+               maxlength="30"
+               placeholder="Create a username"
+               autocomplete="username"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               minlength="8"
+               placeholder="Create a strong password"
+               autocomplete="new-password"
+               required>
+
+        <label>Confirm Password</label>
+        <input type="password"
+               name="confirm_password"
+               minlength="8"
+               placeholder="Re-enter your password"
+               autocomplete="new-password"
+               required>
+
+        <div class="info">
+            <strong>Account information:</strong><br>
+            Your username and password will be used to log in
+            to your Doctor Dashboard after admin approval.
+            Keep your password private.
+        </div>
+
+        <div class="info">
+            <strong>Location sharing:</strong><br>
+            You can choose to start or stop sharing your GPS
+            location from your Doctor Dashboard. Your live
+            location will only be shared when you activate it.
+        </div>
+
+        <div class="info">
+            <strong>Verification:</strong><br>
+            Your registration will be reviewed by the GramaCare
+            admin. Your profile will appear in the public doctor
+            directory only after approval.
+        </div>
+
+        <button type="submit">Submit for Verification</button>
+
+    </form>
+
+    <a href="/" class="back">← Back to GramaCare Home</a>
+
+</div>
+
+</body>
+</html>

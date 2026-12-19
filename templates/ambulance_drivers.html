@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Ambulance Drivers | GramaCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7f5;
+            color: #263238;
+        }
+
+        header {
+            background: #087f5b;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        header h2 {
+            margin-bottom: 5px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin: 22px 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5d1;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 15px;
+        }
+
+        button {
+            background: #087f5b;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .driver-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .driver-card h3 {
+            color: #087f5b;
+            margin-bottom: 12px;
+        }
+
+        .driver-card p {
+            margin: 8px 0;
+        }
+
+        .call {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 20px;
+            background: #087f5b;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            color: #68757a;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #087f5b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>GramaCare</h2>
+    <p>Registered Ambulance Services</p>
+</header>
+
+<div class="container">
+
+    <h1>Find Ambulance Drivers</h1>
+    <p>Find verified ambulance drivers in your village.</p>
+
+    <div class="search-box">
+        <form method="GET" action="{{ url_for('ambulance_drivers') }}">
+            <label><strong>Enter Village or Town</strong></label>
+
+            <input
+                type="text"
+                name="village"
+                placeholder="Example: Davangere"
+                value="{{ village }}"
+            >
+
+            <button type="submit">Search Drivers</button>
+        </form>
+    </div>
+
+    {% if drivers %}
+
+        {% for driver in drivers %}
+
+        <div class="driver-card">
+
+            <h3>{{ driver.name }}</h3>
+
+            <p><strong>Village:</strong> {{ driver.village }}</p>
+
+            <p><strong>Mobile:</strong> {{ driver.phone }}</p>
+
+            <p><strong>Vehicle Number:</strong>
+                {{ driver.vehicle_number or 'Not Provided' }}
+            </p>
+
+            <p><strong>Ambulance Type:</strong>
+                {{ driver.ambulance_type }}
+            </p>
+
+            <p><strong>Availability:</strong>
+                {{ driver.availability }}
+            </p>
+
+            <a class="call" href="tel:{{ driver.phone }}">
+                Call Ambulance Driver
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No registered ambulance drivers found.</h3>
+            <p>Try another village or town, or check again later.</p>
+        </div>
+
+    {% endif %}
+
+    <a class="back" href="{{ url_for('ambulance') }}">
+        ← Back to Emergency Ambulance
+    </a>
+
+</div>
+
+</body>
+</html>

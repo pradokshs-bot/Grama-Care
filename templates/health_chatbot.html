@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#167d63">
+
+    <title>Health Assistant | GramaCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f7f4;
+            color: #183b30;
+        }
+
+        header {
+            background: #167d63;
+            color: white;
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header strong {
+            font-size: 20px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .chat-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px #00000012;
+        }
+
+        .chat-heading {
+            background: #e1f3e9;
+            padding: 24px 18px;
+            text-align: center;
+        }
+
+        .chat-heading h2 {
+            margin: 0 0 9px;
+        }
+
+        .chat-heading p {
+            margin: 0;
+            color: #53675e;
+            line-height: 1.5;
+        }
+
+        .language {
+            padding: 16px 20px 0;
+        }
+
+        .language label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select {
+            padding: 12px;
+            border: 1px solid #cbd9d0;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 15px;
+            background: white;
+            color: #183b30;
+        }
+
+        #messages {
+            height: 390px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            padding: 13px 15px;
+            border-radius: 12px;
+            max-width: 90%;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .bot {
+            background: #e8f5ed;
+            align-self: flex-start;
+        }
+
+        .user {
+            background: #167d63;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .urgent {
+            background: #fff0ef;
+            border: 1px solid #d83b3b;
+            color: #9c2020;
+            align-self: stretch;
+            max-width: 100%;
+        }
+
+        .typing {
+            background: #f0f2f0;
+            color: #53675e;
+            font-style: italic;
+            align-self: flex-start;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 9px;
+            padding: 15px;
+            border-top: 1px solid #e5eee8;
+        }
+
+        #userMessage {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #cbd9d0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        #sendButton {
+            background: #167d63;
+            color: white;
+            border: none;
+            padding: 0 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            min-height: 46px;
+        }
+
+        #sendButton:hover {
+            background: #10634f;
+        }
+
+        #sendButton:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .doctor-section {
+            padding: 0 20px 15px;
+        }
+
+        .doctor-link {
+            display: inline-block;
+            background: #167d63;
+            color: white;
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .doctor-link:hover {
+            background: #10634f;
+        }
+
+        .disclaimer {
+            padding: 16px 20px;
+            background: #fff7df;
+            color: #674d13;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #e0a12b;
+            outline-offset: 3px;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                margin: 18px auto;
+            }
+
+            #messages {
+                height: 55vh;
+                min-height: 300px;
+            }
+
+            .chat-input {
+                padding: 10px;
+            }
+
+            #sendButton {
+                padding: 0 14px;
+            }
+
+            .message {
+                max-width: 96%;
+            }
+
+            .chat-heading h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <strong>💚 GramaCare</strong>
+    <a href="/">← Home</a>
+</header>
+
+<main class="container">
+
+    <div class="chat-card">
+
+        <div class="chat-heading">
+            <h2>🩺 GramaCare Health Assistant</h2>
+
+            <p id="subtitle">
+                Ask about common symptoms and basic health guidance.
+            </p>
+        </div>
+
+        <div class="language">
+
+            <label for="language" id="languageLabel">
+                Select Language
+            </label>
+
+            <select id="language">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+            </select>
+
+        </div>
+
+        <div id="messages" aria-live="polite" aria-relevant="additions">
+
+            <div class="message bot" id="welcome">
+                Hello! 👋 I am your GramaCare Health Assistant.
+
+                You can ask me about fever, headache, cold, cough or stomach pain.
+
+                How can I help you?
+            </div>
+
+        </div>
+
+        <form class="chat-input" id="chatForm">
+
+            <input
+                type="text"
+                id="userMessage"
+                placeholder="Describe your symptoms..."
+                maxlength="500"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="sendButton">
+                Send
+            </button>
+
+        </form>
+
+        <div class="doctor-section">
+            <a href="/doctors" class="doctor-link" id="doctorLink">
+                🩺 Find a Doctor
+            </a>
+        </div>
+
+        <div class="disclaimer">
+
+            <strong id="disclaimerTitle">Important:</strong>
+
+            <span id="disclaimerText">
+                This chatbot provides general health information only.
+                It cannot diagnose diseases or prescribe medicines.
+                For medical advice, contact a qualified healthcare
+                professional. For emergencies in India, call 112.
+            </span>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+
+const messages = document.getElementById("messages");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userMessage");
+const sendButton = document.getElementById("sendButton");
+const languageSelect = document.getElementById("language");
+
+const translations = {
+
+    en: {
+        subtitle: "Ask about common symptoms and basic health guidance.",
+        languageLabel: "Select Language",
+        placeholder: "Describe your symptoms...",
+        send: "Send",
+        doctor: "🩺 Find a Doctor",
+        disclaimerTitle: "Important:",
+        disclaimer: "This chatbot provides general health information only. It cannot diagnose diseases or prescribe medicines. For medical advice, contact a qualified healthcare professional. For emergencies in India, call 112.",
+        welcome: "Hello! 👋 I am your GramaCare Health Assistant.\n\nYou can ask me about fever, headache, cold, cough or stomach pain.\n\nHow can I help you?",
+        typing: "Assistant is preparing a response...",
+        error: "Sorry, the health assistant is unavailable. Please try again or contact a doctor.",
+        emergency: "🚨 Emergency help: Call 112 in India immediately."
+    },
+
+    kn: {
+        subtitle: "ಸಾಮಾನ್ಯ ಲಕ್ಷಣಗಳು ಮತ್ತು ಆರೋಗ್ಯ ಮಾರ್ಗದರ್ಶನವನ್ನು ಕೇಳಿ.",
+        languageLabel: "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        placeholder: "ನಿಮ್ಮ ಆರೋಗ್ಯ ಸಮಸ್ಯೆಯನ್ನು ಬರೆಯಿರಿ...",
+        send: "ಕಳುಹಿಸಿ",
+        doctor: "🩺 ವೈದ್ಯರನ್ನು ಹುಡುಕಿ",
+        disclaimerTitle: "ಮುಖ್ಯ ಸೂಚನೆ:",
+        disclaimer: "ಈ ಚಾಟ್‌ಬಾಟ್ ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ನೀಡುತ್ತದೆ. ಇದು ರೋಗ ಪತ್ತೆ ಮಾಡುವುದಿಲ್ಲ ಅಥವಾ ಔಷಧಿ ಸೂಚಿಸುವುದಿಲ್ಲ. ವೈದ್ಯಕೀಯ ಸಲಹೆಗಾಗಿ ಅರ್ಹ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ. ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ 112 ಗೆ ಕರೆ ಮಾಡಿ.",
+        welcome: "ನಮಸ್ಕಾರ! 👋 ನಾನು ನಿಮ್ಮ GramaCare ಆರೋಗ್ಯ ಸಹಾಯಕ.\n\nಜ್ವರ, ತಲೆನೋವು, ನೆಗಡಿ, ಕೆಮ್ಮು ಅಥವಾ ಹೊಟ್ಟೆನೋವಿನ ಬಗ್ಗೆ ಕೇಳಬಹುದು.\n\nನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
+        typing: "ಉತ್ತರ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...",
+        error: "ಕ್ಷಮಿಸಿ, ಆರೋಗ್ಯ ಸಹಾಯಕ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+        emergency: "🚨 ತುರ್ತು ಸಹಾಯಕ್ಕಾಗಿ ಭಾರತದಲ್ಲಿ ತಕ್ಷಣ 112 ಗೆ ಕರೆ ಮಾಡಿ."
+    },
+
+    hi: {
+        subtitle: "सामान्य लक्षणों और स्वास्थ्य मार्गदर्शन के बारे में पूछें।",
+        languageLabel: "भाषा चुनें",
+        placeholder: "अपनी परेशानी लिखें...",
+        send: "भेजें",
+        doctor: "🩺 डॉक्टर खोजें",
+        disclaimerTitle: "महत्वपूर्ण:",
+        disclaimer: "यह चैटबॉट केवल सामान्य स्वास्थ्य जानकारी देता है। यह बीमारी का निदान या दवा निर्धारित नहीं कर सकता। चिकित्सा सलाह के लिए योग्य डॉक्टर से संपर्क करें। भारत में आपातकाल के लिए 112 पर कॉल करें।",
+        welcome: "नमस्ते! 👋 मैं आपका GramaCare स्वास्थ्य सहायक हूँ।\n\nआप बुखार, सिरदर्द, जुकाम, खाँसी या पेट दर्द के बारे में पूछ सकते हैं।\n\nमैं आपकी कैसे मदद कर सकता हूँ?",
+        typing: "उत्तर तैयार किया जा रहा है...",
+        error: "क्षमा करें, स्वास्थ्य सहायक अभी उपलब्ध नहीं है। कृपया फिर से कोशिश करें या डॉक्टर से संपर्क करें।",
+        emergency: "🚨 आपातकालीन सहायता के लिए भारत में तुरंत 112 पर कॉल करें।"
+    }
+
+};
+
+
+function addMessage(text, type) {
+
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+    message.textContent = text;
+
+    messages.appendChild(message);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    return message;
+}
+
+
+function changeLanguage(language) {
+
+    const selected = translations[language];
+
+    if (!selected) return;
+
+    document.documentElement.lang = language;
+
+    document.getElementById("subtitle").textContent =
+        selected.subtitle;
+
+    document.getElementById("languageLabel").textContent =
+        selected.languageLabel;
+
+    input.placeholder = selected.placeholder;
+
+    sendButton.textContent = selected.send;
+
+    document.getElementById("doctorLink").textContent =
+        selected.doctor;
+
+    document.getElementById("disclaimerTitle").textContent =
+        selected.disclaimerTitle;
+
+    document.getElementById("disclaimerText").textContent =
+        selected.disclaimer;
+
+    const welcome = document.getElementById("welcome");
+
+    if (welcome) {
+        welcome.textContent = selected.welcome;
+    }
+
+    try {
+        localStorage.setItem("gramacareLanguage", language);
+    } catch (error) {
+        console.warn("Language preference could not be saved.");
+    }
+
+}
+
+
+languageSelect.addEventListener("change", function() {
+
+    changeLanguage(this.value);
+
+});
+
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = input.value.trim();
+
+    if (!message || sendButton.disabled) {
+        return;
+    }
+
+    const language = languageSelect.value;
+    const selected = translations[language];
+
+    addMessage(message, "user");
+
+    input.value = "";
+
+    sendButton.disabled = true;
+
+    const typingMessage = addMessage(
+        selected.typing,
+        "message typing"
+    );
+
+    try {
+
+        const response = await fetch("/api/health-chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message,
+                language: language
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || data.reply || "Request failed"
+            );
+        }
+
+        if (!data.reply) {
+            throw new Error("No response received.");
+        }
+
+        typingMessage.remove();
+
+        addMessage(
+            data.reply,
+            data.emergency ? "urgent" : "bot"
+        );
+
+        if (data.emergency) {
+
+            addMessage(
+                selected.emergency,
+                "urgent"
+            );
+
+        }
+
+    } catch (error) {
+
+        typingMessage.remove();
+
+        console.error("Health assistant error:", error);
+
+        addMessage(
+            selected.error,
+            "bot"
+        );
+
+    } finally {
+
+        sendButton.disabled = false;
+
+        input.focus();
+
+    }
+
+});
+
+
+/* Restore saved language */
+
+try {
+
+    const savedLanguage =
+        localStorage.getItem("gramacareLanguage");
+
+    if (
+        savedLanguage &&
+        translations[savedLanguage]
+    ) {
+        languageSelect.value = savedLanguage;
+    }
+
+} catch (error) {
+
+    console.warn("Using default language.");
+
+}
+
+
+/* Initialize page */
+
+changeLanguage(languageSelect.value);
+
+</script>
+
+</body>
+</html>

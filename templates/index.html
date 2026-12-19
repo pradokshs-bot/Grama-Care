@@ -50,12 +50,24 @@
             position: absolute;
             top: 45px;
             right: 0;
-            width: 210px;
+            width: 230px;
             background: white;
+            color: #183b30;
             border-radius: 10px;
             box-shadow: 0 4px 15px #00000025;
-            padding: 8px;
+            padding: 10px;
             z-index: 100;
+        }
+
+        .dropdown[hidden] {
+            display: none;
+        }
+
+        .dropdown-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #718078;
+            padding: 8px 10px;
         }
 
         .dropdown button {
@@ -75,8 +87,10 @@
             background: #e1f3e9;
         }
 
-        .dropdown[hidden] {
-            display: none;
+        .dropdown-divider {
+            border: 0;
+            border-top: 1px solid #e3e9e5;
+            margin: 8px 0;
         }
 
         .hero {
@@ -91,7 +105,7 @@
         }
 
         .hero p {
-            font-size: 17px;
+            font-size: 18px;
             line-height: 1.7;
             max-width: 650px;
             margin: auto;
@@ -122,39 +136,72 @@
         }
 
         .service h2 {
-            font-size: 21px;
+            font-size: 22px;
             margin-top: 0;
         }
 
         .service p {
             color: #53675e;
-            line-height: 1.6;
+            font-size: 16px;
+            line-height: 1.7;
         }
 
         .service a {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
             background: #167d63;
             color: white;
             text-decoration: none;
-            padding: 11px 16px;
+            padding: 12px 18px;
             border-radius: 8px;
-            margin-top: 5px;
+            margin-top: 7px;
+            margin-right: 5px;
+            font-size: 16px;
+            font-weight: bold;
         }
 
         .service a:hover {
             background: #105b49;
         }
 
+        .service a.secondary-link {
+            background: #e1f3e9;
+            color: #167d63;
+            border: 1px solid #167d63;
+        }
+
+        .service a.secondary-link:hover {
+            background: #c9ead8;
+        }
+
+        /* EMERGENCY */
+
         .emergency {
-            border-left: 5px solid #d83b3b;
+            border: 2px solid #d83b3b;
+            border-left: 7px solid #d83b3b;
+            background: #fffafa;
         }
 
-        .emergency a {
-            background: #c92e36;
+        .emergency h2 {
+            color: #a91f28;
         }
 
-        .emergency a:hover {
+        .emergency .call-button {
             background: #a91f28;
+            font-size: 18px;
+            padding: 13px 22px;
+        }
+
+        .emergency .ambulance-button {
+            background: white;
+            color: #a91f28;
+            border: 2px solid #c92e36;
+        }
+
+        .emergency .ambulance-button:hover {
+            background: #fde8e8;
         }
 
         .notice {
@@ -163,7 +210,7 @@
             background: #fff7df;
             border-radius: 10px;
             color: #674d13;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         footer {
@@ -172,13 +219,119 @@
             color: #53675e;
         }
 
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #e5a900;
+            outline-offset: 3px;
+        }
+
+        /* DARK MODE */
+
+        body.dark-mode {
+            background: #17251f;
+            color: #edf5ef;
+        }
+
+        body.dark-mode .hero {
+            background: #233b30;
+        }
+
+        body.dark-mode .hero h1,
+        body.dark-mode .hero p {
+            color: #edf5ef;
+        }
+
+        body.dark-mode .service {
+            background: #24372f;
+            border-color: #40574b;
+            color: #edf5ef;
+        }
+
+        body.dark-mode .service p {
+            color: #c4d3ca;
+        }
+
+        body.dark-mode .service a.secondary-link {
+            background: #304b3e;
+            color: #d9f3e2;
+            border-color: #7db99a;
+        }
+
+        body.dark-mode .service a.secondary-link:hover {
+            background: #3c5c4b;
+        }
+
+        body.dark-mode .emergency {
+            background: #382727;
+            border-color: #e45c62;
+        }
+
+        body.dark-mode .emergency h2 {
+            color: #ffaaaa;
+        }
+
+        body.dark-mode .emergency .ambulance-button {
+            background: #382727;
+            color: #ffb6b6;
+            border-color: #e45c62;
+        }
+
+        body.dark-mode .emergency .ambulance-button:hover {
+            background: #503232;
+        }
+
+        body.dark-mode .notice {
+            background: #403820;
+            color: #ffe9a6;
+        }
+
+        body.dark-mode footer {
+            color: #bdcec3;
+        }
+
+        body.dark-mode .section-title {
+            color: #edf5ef;
+        }
+
+        body.dark-mode .dropdown {
+            background: #263a30;
+            color: #edf5ef;
+        }
+
+        body.dark-mode .dropdown button {
+            background: #263a30;
+            color: #edf5ef;
+        }
+
+        body.dark-mode .dropdown button:hover {
+            background: #3a5546;
+        }
+
+        body.dark-mode .dropdown-title {
+            color: #bdcec3;
+        }
+
+        body.dark-mode .dropdown-divider {
+            border-color: #52685b;
+        }
+
+        /* MOBILE RESPONSIVE */
+
         @media (max-width: 550px) {
             .services {
                 grid-template-columns: 1fr;
             }
 
+            .hero {
+                padding: 32px 18px;
+            }
+
             .hero h1 {
                 font-size: 27px;
+            }
+
+            .hero p {
+                font-size: 16px;
             }
 
             .logo {
@@ -188,275 +341,511 @@
             .service {
                 padding: 20px;
             }
+
+            .service a {
+                width: 100%;
+                margin: 6px 0;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">💚 GramaCare</div>
+<header>
 
-        <div class="language-menu">
-            <button
-                class="menu"
-                id="menuButton"
-                aria-label="Choose language"
-                aria-expanded="false"
-                aria-controls="languageDropdown">
-                ⋮
+    <div class="logo">💚 GramaCare</div>
+
+    <div class="language-menu">
+
+        <button
+            type="button"
+            class="menu"
+            id="menuButton"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="languageDropdown">
+            ⋮
+        </button>
+
+        <div class="dropdown" id="languageDropdown" hidden>
+
+            <div class="dropdown-title" id="languageHeading">
+                SELECT LANGUAGE
+            </div>
+
+            <button type="button" data-language="en">
+                🇬🇧 English
             </button>
 
-            <div class="dropdown" id="languageDropdown" hidden>
-                <button type="button" data-language="en">🇬🇧 English</button>
-                <button type="button" data-language="kn">ಕನ್ನಡ — Kannada</button>
-                <button type="button" data-language="hi">हिन्दी — Hindi</button>
-            </div>
-        </div>
-    </header>
+            <button type="button" data-language="kn">
+                ಕನ್ನಡ — Kannada
+            </button>
 
-    <section class="hero">
-        <h1 id="welcomeTitle">Your Health, Our Priority ❤️</h1>
+            <button type="button" data-language="hi">
+                हिन्दी — Hindi
+            </button>
 
-        <p id="welcomeText">
-            Connecting villages with doctors, hospitals
-            and emergency healthcare services.
-        </p>
-    </section>
+            <hr class="dropdown-divider">
 
-    <main class="container">
-        <h2 class="section-title" id="servicesTitle">
-            How can we help you today?
-        </h2>
-
-        <div class="services">
-
-            <section class="service emergency">
-                <h2 id="ambulanceTitle">🚑 Emergency Ambulance</h2>
-
-                <p id="ambulanceText">
-                    Find ambulance services and emergency contacts.
-                </p>
-
-                <a href="#ambulance" id="ambulanceButton">
-                    Find Ambulance
-                </a>
-            </section>
-
-            <section class="service">
-                <h2 id="hospitalTitle">🏥 Nearby Hospitals</h2>
-
-                <p id="hospitalText">
-                    Find hospitals, clinics and health centres.
-                </p>
-
-                <a href="/hospitals" id="hospitalButton"></a>
-                    Find Hospitals
-                </a>
-            </section>
-
-            <section class="service">
-                <h2 id="doctorTitle">🩺 Find a Doctor</h2>
-
-                <p id="doctorText">
-                    Find registered doctors and their contact details.
-                </p>
-
-                <a href="#doctors" id="doctorButton">
-                    Find Doctors
-                </a>
-            </section>
-
-            <section class="service">
-                <h2 id="healthTitle">🌿 Basic Health Guide</h2>
-
-                <p id="healthText">
-                    Learn about common symptoms and safe first aid.
-                </p>
-
-                <a href="#health" id="healthButton">
-                    Health Guide
-                </a>
-            </section>
+            <button type="button" id="themeToggle" aria-pressed="false">
+                🌙 Dark Mode
+            </button>
 
         </div>
+    </div>
 
-        <div class="notice" id="healthNotice">
-            <strong>Health reminder:</strong>
-            This website provides general health information.
-            For emergencies or severe symptoms, seek professional
-            medical assistance immediately.
-        </div>
-    </main>
+</header>
 
-    <footer id="footerText">
-        GramaCare © 2026 · Healthcare for every village
-    </footer>
+<section class="hero">
 
-    <script>
-        const menuButton = document.getElementById("menuButton");
-        const dropdown = document.getElementById("languageDropdown");
+    <h1 id="welcomeTitle">
+        Your Health, Our Priority ❤️
+    </h1>
 
-        const translations = {
-            en: {
-                title: "Your Health, Our Priority ❤️",
-                welcome: "Connecting villages with doctors, hospitals and emergency healthcare services.",
-                services: "How can we help you today?",
+    <p id="welcomeText">
+        Connecting villages with doctors, hospitals
+        and emergency healthcare services.
+    </p>
 
-                ambulanceTitle: "🚑 Emergency Ambulance",
-                ambulanceText: "Find ambulance services and emergency contacts.",
-                ambulanceButton: "Find Ambulance",
+</section>
 
-                hospitalTitle: "🏥 Nearby Hospitals",
-                hospitalText: "Find hospitals, clinics and health centres.",
-                hospitalButton: "Find Hospitals",
+<main class="container">
 
-                doctorTitle: "🩺 Find a Doctor",
-                doctorText: "Find registered doctors and their contact details.",
-                doctorButton: "Find Doctors",
+    <h2 class="section-title" id="servicesTitle">
+        How can we help you today?
+    </h2>
 
-                healthTitle: "🌿 Basic Health Guide",
-                healthText: "Learn about common symptoms and safe first aid.",
-                healthButton: "Health Guide",
+    <div class="services">
 
-                notice: "<strong>Health reminder:</strong> This website provides general health information. For emergencies or severe symptoms, seek professional medical assistance immediately.",
-                footer: "GramaCare © 2026 · Healthcare for every village"
-            },
+        <!-- EMERGENCY AMBULANCE -->
 
-            kn: {
-                title: "ನಿಮ್ಮ ಆರೋಗ್ಯವೇ ನಮ್ಮ ಆದ್ಯತೆ ❤️",
-                welcome: "ಗ್ರಾಮಗಳನ್ನು ವೈದ್ಯರು, ಆಸ್ಪತ್ರೆಗಳು ಮತ್ತು ತುರ್ತು ಆರೋಗ್ಯ ಸೇವೆಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.",
-                services: "ಇಂದು ನಾವು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?",
+        <section class="service emergency">
 
-                ambulanceTitle: "🚑 ತುರ್ತು ಆಂಬುಲೆನ್ಸ್",
-                ambulanceText: "ಆಂಬುಲೆನ್ಸ್ ಸೇವೆಗಳು ಮತ್ತು ತುರ್ತು ಸಂಪರ್ಕ ಸಂಖ್ಯೆಗಳ ಮಾಹಿತಿ ಪಡೆಯಿರಿ.",
-                ambulanceButton: "ಆಂಬುಲೆನ್ಸ್ ಹುಡುಕಿ",
+            <h2 id="ambulanceTitle">
+                🚑 Emergency Ambulance
+            </h2>
 
-                hospitalTitle: "🏥 ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗಳು",
-                hospitalText: "ಆಸ್ಪತ್ರೆಗಳು, ಕ್ಲಿನಿಕ್‌ಗಳು ಮತ್ತು ಆರೋಗ್ಯ ಕೇಂದ್ರಗಳನ್ನು ಹುಡುಕಿ.",
-                hospitalButton: "ಆಸ್ಪತ್ರೆ ಹುಡುಕಿ",
+            <p id="ambulanceText">
+                Find ambulance services and emergency contacts.
+            </p>
 
-                doctorTitle: "🩺 ವೈದ್ಯರನ್ನು ಹುಡುಕಿ",
-                doctorText: "ನೋಂದಾಯಿತ ವೈದ್ಯರು ಮತ್ತು ಅವರ ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ಹುಡುಕಿ.",
-                doctorButton: "ವೈದ್ಯರನ್ನು ಹುಡುಕಿ",
+            <a href="tel:112"
+               class="call-button"
+               id="call112Button">
+                📞 Call 112
+            </a>
 
-                healthTitle: "🌿 ಮೂಲ ಆರೋಗ್ಯ ಮಾರ್ಗದರ್ಶನ",
-                healthText: "ಸಾಮಾನ್ಯ ಲಕ್ಷಣಗಳು ಮತ್ತು ಸುರಕ್ಷಿತ ಪ್ರಥಮ ಚಿಕಿತ್ಸೆಯ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ.",
-                healthButton: "ಆರೋಗ್ಯ ಮಾಹಿತಿ",
+            <a href="/ambulance"
+               class="ambulance-button"
+               id="ambulanceButton">
+                Find Ambulance
+            </a>
 
-                notice: "<strong>ಆರೋಗ್ಯ ಸೂಚನೆ:</strong> ಈ ವೆಬ್‌ಸೈಟ್ ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತದೆ. ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಅಥವಾ ಗಂಭೀರ ಲಕ್ಷಣಗಳಿದ್ದರೆ ತಕ್ಷಣ ವೈದ್ಯಕೀಯ ನೆರವು ಪಡೆಯಿರಿ.",
-                footer: "GramaCare © 2026 · ಪ್ರತಿ ಗ್ರಾಮಕ್ಕೂ ಆರೋಗ್ಯ ಸೇವೆ"
-            },
+        </section>
 
-            hi: {
-                title: "आपका स्वास्थ्य, हमारी प्राथमिकता ❤️",
-                welcome: "गाँवों को डॉक्टरों, अस्पतालों और आपातकालीन स्वास्थ्य सेवाओं से जोड़ना।",
-                services: "आज हम आपकी कैसे मदद कर सकते हैं?",
+        <!-- NEARBY HOSPITALS -->
 
-                ambulanceTitle: "🚑 आपातकालीन एम्बुलेंस",
-                ambulanceText: "एम्बुलेंस सेवाएँ और आपातकालीन संपर्क नंबर खोजें।",
-                ambulanceButton: "एम्बुलेंस खोजें",
+        <section class="service">
 
-                hospitalTitle: "🏥 नज़दीकी अस्पताल",
-                hospitalText: "अस्पताल, क्लिनिक और स्वास्थ्य केंद्र खोजें।",
-                hospitalButton: "अस्पताल खोजें",
+            <h2 id="hospitalTitle">
+                🏥 Nearby Hospitals
+            </h2>
 
-                doctorTitle: "🩺 डॉक्टर खोजें",
-                doctorText: "पंजीकृत डॉक्टरों और उनकी संपर्क जानकारी खोजें।",
-                doctorButton: "डॉक्टर खोजें",
+            <p id="hospitalText">
+                Find hospitals, clinics and health centres.
+            </p>
 
-                healthTitle: "🌿 बुनियादी स्वास्थ्य मार्गदर्शन",
-                healthText: "सामान्य लक्षणों और सुरक्षित प्राथमिक उपचार के बारे में जानें।",
-                healthButton: "स्वास्थ्य मार्गदर्शन",
+            <a href="/hospitals" id="hospitalButton">
+                Find Hospitals
+            </a>
 
-                notice: "<strong>स्वास्थ्य सूचना:</strong> यह वेबसाइट सामान्य स्वास्थ्य जानकारी देती है। आपातकाल या गंभीर लक्षणों में तुरंत चिकित्सा सहायता लें।",
-                footer: "GramaCare © 2026 · हर गाँव के लिए स्वास्थ्य सेवा"
-            }
-        };
+        </section>
 
-        const textElements = {
-            title: "welcomeTitle",
-            welcome: "welcomeText",
-            services: "servicesTitle",
+        <!-- FIND A DOCTOR -->
 
-            ambulanceTitle: "ambulanceTitle",
-            ambulanceText: "ambulanceText",
-            ambulanceButton: "ambulanceButton",
+        <section class="service">
 
-            hospitalTitle: "hospitalTitle",
-            hospitalText: "hospitalText",
-            hospitalButton: "hospitalButton",
+            <h2 id="doctorTitle">
+                🩺 Find a Doctor
+            </h2>
 
-            doctorTitle: "doctorTitle",
-            doctorText: "doctorText",
-            doctorButton: "doctorButton",
+            <p id="doctorText">
+                Find registered doctors and their contact details.
+            </p>
 
-            healthTitle: "healthTitle",
-            healthText: "healthText",
-            healthButton: "healthButton",
-            footer: "footerText"
-        };
+            <a href="/doctors" id="doctorButton">
+                Find Doctors
+            </a>
 
-        menuButton.addEventListener("click", function () {
-            dropdown.hidden = !dropdown.hidden;
+            <a href="/doctor/register"
+               class="secondary-link"
+               id="doctorRegisterButton">
+                Register as a Doctor
+            </a>
 
-            menuButton.setAttribute(
-                "aria-expanded",
-                String(!dropdown.hidden)
-            );
-        });
+        </section>
 
-        dropdown.querySelectorAll("[data-language]").forEach(button => {
-            button.addEventListener("click", function () {
-                changeLanguage(button.dataset.language);
-            });
-        });
+        <!-- BASIC HEALTH GUIDE -->
 
-        function changeLanguage(language) {
-            const selected = translations[language];
+        <section class="service">
 
-            if (!selected) return;
+            <h2 id="healthTitle">
+                🌿 Basic Health Guide
+            </h2>
 
-            Object.entries(textElements).forEach(([key, elementId]) => {
-                document.getElementById(elementId).textContent =
-                    selected[key];
-            });
+            <p id="healthText">
+                Learn about common symptoms and safe first aid.
+                Get basic health guidance from our assistant.
+            </p>
 
-            document.getElementById("healthNotice").innerHTML =
-                selected.notice;
+            <a href="/health-guide" id="healthButton">
+                💬 Open Health Assistant
+            </a>
 
-            document.documentElement.lang = language;
+        </section>
 
-            dropdown.hidden = true;
-            menuButton.setAttribute("aria-expanded", "false");
+    </div>
 
-            try {
-                localStorage.setItem("gramacareLanguage", language);
-            } catch (error) {
-                // Language selection still works if storage is unavailable.
-            }
+    <div class="notice" id="healthNotice">
+
+        <strong>Health reminder:</strong>
+        This website provides general health information.
+        For emergencies or severe symptoms, seek professional
+        medical assistance immediately.
+
+    </div>
+
+</main>
+
+<footer id="footerText">
+    GramaCare © 2026 · Healthcare for every village
+</footer>
+
+<script>
+
+const menuButton = document.getElementById("menuButton");
+const dropdown = document.getElementById("languageDropdown");
+const themeToggle = document.getElementById("themeToggle");
+
+let currentLanguage = "en";
+let isDarkMode = false;
+
+/* LANGUAGE TRANSLATIONS */
+
+const translations = {
+
+    /* ENGLISH */
+
+    en: {
+
+        title: "Your Health, Our Priority ❤️",
+
+        welcome: "Connecting villages with doctors, hospitals and emergency healthcare services.",
+
+        services: "How can we help you today?",
+
+        ambulanceTitle: "🚑 Emergency Ambulance",
+        ambulanceText: "Find ambulance services and emergency contacts.",
+        call112Button: "📞 Call 112",
+        ambulanceButton: "Find Ambulance",
+
+        hospitalTitle: "🏥 Nearby Hospitals",
+        hospitalText: "Find hospitals, clinics and health centres.",
+        hospitalButton: "Find Hospitals",
+
+        doctorTitle: "🩺 Find a Doctor",
+        doctorText: "Find registered doctors and their contact details.",
+        doctorButton: "Find Doctors",
+        doctorRegisterButton: "Register as a Doctor",
+
+        healthTitle: "🌿 Basic Health Guide",
+        healthText: "Learn about common symptoms and safe first aid. Get basic health guidance from our assistant.",
+        healthButton: "💬 Open Health Assistant",
+
+        notice: "<strong>Health reminder:</strong> This website provides general health information. For emergencies or severe symptoms, seek professional medical assistance immediately.",
+
+        footer: "GramaCare © 2026 · Healthcare for every village",
+
+        languageHeading: "SELECT LANGUAGE",
+
+        darkOn: "🌙 Dark Mode",
+        darkOff: "☀️ Light Mode"
+
+    },
+
+    /* KANNADA */
+
+    kn: {
+
+        title: "ನಿಮ್ಮ ಆರೋಗ್ಯವೇ ನಮ್ಮ ಆದ್ಯತೆ ❤️",
+
+        welcome: "ಗ್ರಾಮಗಳನ್ನು ವೈದ್ಯರು, ಆಸ್ಪತ್ರೆಗಳು ಮತ್ತು ತುರ್ತು ಆರೋಗ್ಯ ಸೇವೆಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.",
+
+        services: "ಇಂದು ನಾವು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?",
+
+        ambulanceTitle: "🚑 ತುರ್ತು ಆಂಬುಲೆನ್ಸ್",
+        ambulanceText: "ಆಂಬುಲೆನ್ಸ್ ಸೇವೆಗಳು ಮತ್ತು ತುರ್ತು ಸಂಪರ್ಕ ಸಂಖ್ಯೆಗಳ ಮಾಹಿತಿ ಪಡೆಯಿರಿ.",
+        call112Button: "📞 112 ಗೆ ಕರೆ ಮಾಡಿ",
+        ambulanceButton: "ಆಂಬುಲೆನ್ಸ್ ಹುಡುಕಿ",
+
+        hospitalTitle: "🏥 ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗಳು",
+        hospitalText: "ಆಸ್ಪತ್ರೆಗಳು, ಕ್ಲಿನಿಕ್‌ಗಳು ಮತ್ತು ಆರೋಗ್ಯ ಕೇಂದ್ರಗಳನ್ನು ಹುಡುಕಿ.",
+        hospitalButton: "ಆಸ್ಪತ್ರೆ ಹುಡುಕಿ",
+
+        doctorTitle: "🩺 ವೈದ್ಯರನ್ನು ಹುಡುಕಿ",
+        doctorText: "ನೋಂದಾಯಿತ ವೈದ್ಯರು ಮತ್ತು ಅವರ ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ಹುಡುಕಿ.",
+        doctorButton: "ವೈದ್ಯರನ್ನು ಹುಡುಕಿ",
+        doctorRegisterButton: "ವೈದ್ಯರಾಗಿ ನೋಂದಾಯಿಸಿ",
+
+        healthTitle: "🌿 ಮೂಲ ಆರೋಗ್ಯ ಮಾರ್ಗದರ್ಶನ",
+        healthText: "ಸಾಮಾನ್ಯ ಲಕ್ಷಣಗಳು ಮತ್ತು ಸುರಕ್ಷಿತ ಪ್ರಥಮ ಚಿಕಿತ್ಸೆಯ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ. ನಮ್ಮ ಸಹಾಯಕರಿಂದ ಆರೋಗ್ಯ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.",
+        healthButton: "💬 ಆರೋಗ್ಯ ಸಹಾಯಕ ತೆರೆಯಿರಿ",
+
+        notice: "<strong>ಆರೋಗ್ಯ ಸೂಚನೆ:</strong> ಈ ವೆಬ್‌ಸೈಟ್ ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತದೆ. ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಅಥವಾ ಗಂಭೀರ ಲಕ್ಷಣಗಳಿದ್ದರೆ ತಕ್ಷಣ ವೈದ್ಯಕೀಯ ನೆರವು ಪಡೆಯಿರಿ.",
+
+        footer: "GramaCare © 2026 · ಪ್ರತಿ ಗ್ರಾಮಕ್ಕೂ ಆರೋಗ್ಯ ಸೇವೆ",
+
+        languageHeading: "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+
+        darkOn: "🌙 ಡಾರ್ಕ್ ಮೋಡ್",
+        darkOff: "☀️ ಲೈಟ್ ಮೋಡ್"
+
+    },
+
+    /* HINDI */
+
+    hi: {
+
+        title: "आपका स्वास्थ्य, हमारी प्राथमिकता ❤️",
+
+        welcome: "गाँवों को डॉक्टरों, अस्पतालों और आपातकालीन स्वास्थ्य सेवाओं से जोड़ना।",
+
+        services: "आज हम आपकी कैसे मदद कर सकते हैं?",
+
+        ambulanceTitle: "🚑 आपातकालीन एम्बुलेंस",
+        ambulanceText: "एम्बुलेंस सेवाएँ और आपातकालीन संपर्क नंबर खोजें।",
+        call112Button: "📞 112 पर कॉल करें",
+        ambulanceButton: "एम्बुलेंस खोजें",
+
+        hospitalTitle: "🏥 नज़दीकी अस्पताल",
+        hospitalText: "अस्पताल, क्लिनिक और स्वास्थ्य केंद्र खोजें।",
+        hospitalButton: "अस्पताल खोजें",
+
+        doctorTitle: "🩺 डॉक्टर खोजें",
+        doctorText: "पंजीकृत डॉक्टरों और उनकी संपर्क जानकारी खोजें।",
+        doctorButton: "डॉक्टर खोजें",
+        doctorRegisterButton: "डॉक्टर के रूप में पंजीकरण करें",
+
+        healthTitle: "🌿 बुनियादी स्वास्थ्य मार्गदर्शन",
+        healthText: "सामान्य लक्षणों और सुरक्षित प्राथमिक उपचार के बारे में जानें। हमारे सहायक से स्वास्थ्य मार्गदर्शन प्राप्त करें।",
+        healthButton: "💬 स्वास्थ्य सहायक खोलें",
+
+        notice: "<strong>स्वास्थ्य सूचना:</strong> यह वेबसाइट सामान्य स्वास्थ्य जानकारी देती है। आपातकाल या गंभीर लक्षणों में तुरंत चिकित्सा सहायता लें।",
+
+        footer: "GramaCare © 2026 · हर गाँव के लिए स्वास्थ्य सेवा",
+
+        languageHeading: "भाषा चुनें",
+
+        darkOn: "🌙 डार्क मोड",
+        darkOff: "☀️ लाइट मोड"
+
+    }
+
+};
+
+/* HTML ELEMENT MAPPING */
+
+const textElements = {
+
+    title: "welcomeTitle",
+    welcome: "welcomeText",
+    services: "servicesTitle",
+
+    ambulanceTitle: "ambulanceTitle",
+    ambulanceText: "ambulanceText",
+    call112Button: "call112Button",
+    ambulanceButton: "ambulanceButton",
+
+    hospitalTitle: "hospitalTitle",
+    hospitalText: "hospitalText",
+    hospitalButton: "hospitalButton",
+
+    doctorTitle: "doctorTitle",
+    doctorText: "doctorText",
+    doctorButton: "doctorButton",
+    doctorRegisterButton: "doctorRegisterButton",
+
+    healthTitle: "healthTitle",
+    healthText: "healthText",
+    healthButton: "healthButton",
+
+    footer: "footerText"
+
+};
+
+/* UPDATE MENU LABELS */
+
+function updateMenuLabels() {
+
+    const selected = translations[currentLanguage];
+
+    document.getElementById("languageHeading").textContent =
+        selected.languageHeading;
+
+    themeToggle.textContent = isDarkMode
+        ? selected.darkOff
+        : selected.darkOn;
+
+    themeToggle.setAttribute(
+        "aria-pressed",
+        String(isDarkMode)
+    );
+
+}
+
+/* CHANGE WEBSITE LANGUAGE */
+
+function changeLanguage(language) {
+
+    const selected = translations[language];
+
+    if (!selected) return;
+
+    currentLanguage = language;
+
+    Object.entries(textElements).forEach(([key, elementId]) => {
+
+        const element = document.getElementById(elementId);
+
+        if (element && selected[key] !== undefined) {
+
+            element.textContent = selected[key];
+
         }
 
-        // Restore the previously selected language when possible.
-        try {
-            const savedLanguage =
-                localStorage.getItem("gramacareLanguage");
+    });
 
-            if (savedLanguage && translations[savedLanguage]) {
-                changeLanguage(savedLanguage);
-            }
-        } catch (error) {
-            // Continue using English if storage is unavailable.
-        }
+    document.getElementById("healthNotice").innerHTML =
+        selected.notice;
 
-        // Close the language menu when clicking outside it.
-        document.addEventListener("click", function (event) {
-            if (!event.target.closest(".language-menu")) {
-                dropdown.hidden = true;
-                menuButton.setAttribute("aria-expanded", "false");
-            }
-        });
-    </script>
+    document.documentElement.lang = language;
+
+    try {
+
+        localStorage.setItem("gramacareLanguage", language);
+
+    } catch (error) {
+
+        // Continue without saving language.
+
+    }
+
+    updateMenuLabels();
+
+    dropdown.hidden = true;
+
+    menuButton.setAttribute("aria-expanded", "false");
+
+}
+
+/* OPEN AND CLOSE MENU */
+
+menuButton.addEventListener("click", function () {
+
+    dropdown.hidden = !dropdown.hidden;
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(!dropdown.hidden)
+    );
+
+});
+
+/* LANGUAGE SELECTION */
+
+dropdown.querySelectorAll("[data-language]").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        changeLanguage(button.dataset.language);
+
+    });
+
+});
+
+/* DARK MODE TOGGLE */
+
+themeToggle.addEventListener("click", function () {
+
+    isDarkMode = !isDarkMode;
+
+    document.body.classList.toggle("dark-mode", isDarkMode);
+
+    try {
+
+        localStorage.setItem(
+            "gramacareTheme",
+            isDarkMode ? "dark" : "light"
+        );
+
+    } catch (error) {
+
+        // Continue without saving theme.
+
+    }
+
+    updateMenuLabels();
+
+});
+
+/* RESTORE SAVED PREFERENCES */
+
+try {
+
+    const savedLanguage =
+        localStorage.getItem("gramacareLanguage");
+
+    if (savedLanguage && translations[savedLanguage]) {
+
+        changeLanguage(savedLanguage);
+
+    }
+
+    const savedTheme =
+        localStorage.getItem("gramacareTheme");
+
+    if (savedTheme === "dark") {
+
+        isDarkMode = true;
+
+        document.body.classList.add("dark-mode");
+
+    }
+
+} catch (error) {
+
+    // Default to English and Light Mode.
+
+}
+
+updateMenuLabels();
+
+/* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function (event) {
+
+    if (!event.target.closest(".language-menu")) {
+
+        dropdown.hidden = true;
+
+        menuButton.setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>

@@ -1,0 +1,15 @@
+# Database and private information
+gramacare.db
+*.db
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code settings
+.vscode/
+
+# Virtual environments
+.venv/
+venv/

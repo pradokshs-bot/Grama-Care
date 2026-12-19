@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Ambulance | GramaCare</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f8f6;
+            color: #263b35;
+        }
+
+        header {
+            background: #087f5b;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            margin-bottom: 14px;
+            color: #087f5b;
+        }
+
+        p {
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .emergency {
+            background: #fff0f0;
+            border: 1px solid #ffcccc;
+            text-align: center;
+        }
+
+        .number {
+            font-size: 42px;
+            font-weight: bold;
+            color: #d62828;
+            margin: 12px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #087f5b;
+            color: white;
+            padding: 13px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #056344;
+        }
+
+        .call-btn {
+            background: #d62828;
+        }
+
+        .call-btn:hover {
+            background: #a91e1e;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #087f5b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .notice {
+            background: #fff8df;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        #map {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            margin-top: 18px;
+            z-index: 1;
+        }
+
+        #trackingStatus {
+            background: #f0f7f4;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        #ambulanceDetails {
+            display: none;
+            background: #eaf8ef;
+            border: 1px solid #b7e4c7;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+            line-height: 1.9;
+        }
+
+        .detail-title {
+            color: #087f5b;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .metric {
+            font-size: 18px;
+            font-weight: bold;
+            color: #087f5b;
+        }
+
+        .warning {
+            color: #a91e1e;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #087f5b;
+            color: white;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            #map {
+                height: 330px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚑 Emergency Ambulance</h1>
+    <p>GramaCare - Healthcare for Every Village</p>
+</header>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to Home</a>
+
+    <!-- EMERGENCY HELPLINE -->
+    <div class="card emergency">
+
+        <h2>Emergency Helpline</h2>
+
+        <p>
+            For immediate emergency assistance in India, call:
+        </p>
+
+        <div class="number">112</div>
+
+        <p>
+            India's unified emergency response number.
+        </p>
+
+        <a href="tel:112" class="btn call-btn">
+            📞 Call Emergency 112
+        </a>
+
+    </div>
+
+    <!-- LIVE AMBULANCE TRACKING -->
+    <div class="card">
+
+        <h2>📍 Find Nearest Available Ambulance</h2>
+
+        <p>
+            GramaCare can find the nearest approved ambulance
+            currently sharing its live GPS location.
+        </p>
+
+        <p>
+            Press the button below and allow location permission
+            to find an available ambulance near you.
+        </p>
+
+        <button class="btn" id="findButton" onclick="findAmbulance()">
+            🚑 Find Nearest Ambulance
+        </button>
+
+        <div id="trackingStatus" aria-live="polite">
+            Waiting for your location request.
+        </div>
+
+        <div id="ambulanceDetails">
+
+            <div class="detail-title">
+                🚑 Nearest Ambulance Found
+            </div>
+
+            <p><strong>Driver:</strong>
+                <span id="driverName"></span>
+            </p>
+
+            <p><strong>Village:</strong>
+                <span id="driverVillage"></span>
+            </p>
+
+            <p><strong>Ambulance Type:</strong>
+                <span id="ambulanceType"></span>
+            </p>
+
+            <p><strong>Vehicle Number:</strong>
+                <span id="vehicleNumber"></span>
+            </p>
+
+            <hr style="margin:12px 0;">
+
+            <p>
+                <strong>Road Distance:</strong>
+                <span class="metric" id="roadDistance"></span>
+            </p>
+
+            <p>
+                <strong>Estimated Travel Time:</strong>
+                <span class="metric" id="travelTime"></span>
+            </p>
+
+            <p class="warning">
+                This is a routing estimate, not a guaranteed ambulance
+                arrival time.
+            </p>
+
+        </div>
+
+        <div id="map"></div>
+
+        <p style="margin-top:12px;font-size:13px;">
+            Map data © OpenStreetMap contributors.
+        </p>
+
+    </div>
+
+    <!-- REGISTERED DRIVERS -->
+    <div class="card">
+
+        <h2>🚑 Registered Ambulance Drivers</h2>
+
+        <p>
+            View verified ambulance drivers registered with GramaCare.
+        </p>
+
+        <a href="/ambulance/drivers" class="btn">
+            Find Registered Ambulance Drivers
+        </a>
+
+    </div>
+
+    <!-- DRIVER REGISTRATION -->
+    <div class="card">
+
+        <h2>🚑 Ambulance Driver Registration</h2>
+
+        <p>
+            Are you an ambulance driver serving a village
+            or town? Register with GramaCare to help people
+            find local ambulance services.
+        </p>
+
+        <a href="/ambulance/register" class="btn">
+            Register as an Ambulance Driver
+        </a>
+
+        <p style="margin-top:15px;">
+            Already registered?
+            <a href="/driver/login" style="color:#087f5b;">
+                Driver Login
+            </a>
+        </p>
+
+    </div>
+
+    <!-- EMERGENCY INSTRUCTIONS -->
+    <div class="card">
+
+        <h2>⚠️ Important Emergency Instructions</h2>
+
+        <p>1. Stay calm and assess the situation safely.</p>
+
+        <p>2. Call 112 for emergency assistance.</p>
+
+        <p>3. Share your exact location with the operator.</p>
+
+        <p>4. Follow the instructions given by emergency responders.</p>
+
+        <p>
+            5. Do not move a seriously injured person
+            unless there is immediate danger.
+        </p>
+
+    </div>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        GramaCare provides ambulance location and route information.
+        It does not automatically dispatch an ambulance or notify the
+        driver of a patient request. For immediate emergency assistance,
+        call 112. Location sharing requires the driver's consent,
+        an active internet connection and GPS permission.
+    </div>
+
+</div>
+
+<footer>
+    GramaCare © 2026 · Healthcare for Every Village
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    // ==========================================
+    // MAP INITIALIZATION
+    // ==========================================
+
+    const map = L.map("map").setView([15.3, 75.1], 7);
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+    const markers = L.layerGroup().addTo(map);
+
+    const statusBox = document.getElementById("trackingStatus");
+    const findButton = document.getElementById("findButton");
+
+    // ==========================================
+    // FIND NEAREST AMBULANCE
+    // ==========================================
+
+    function findAmbulance() {
+
+        if (!navigator.geolocation) {
+            statusBox.textContent =
+                "Your browser does not support GPS location.";
+            return;
+        }
+
+        findButton.disabled = true;
+        findButton.textContent = "Finding Ambulance...";
+
+        statusBox.textContent =
+            "Requesting your current location. Please allow GPS permission.";
+
+        document.getElementById("ambulanceDetails").style.display = "none";
+
+        markers.clearLayers();
+
+        navigator.geolocation.getCurrentPosition(
+
+            async function(position) {
+
+                const patientLat = position.coords.latitude;
+                const patientLon = position.coords.longitude;
+
+                const patientPosition = [patientLat, patientLon];
+
+                L.marker(patientPosition)
+                    .addTo(markers)
+                    .bindPopup("<b>📍 Your Location</b>")
+                    .openPopup();
+
+                map.setView(patientPosition, 13);
+
+                statusBox.textContent =
+                    "Your location received. Searching for the nearest available ambulance...";
+
+                try {
+
+                    const response = await fetch(
+                        "/api/ambulance/nearest",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                latitude: patientLat,
+                                longitude: patientLon
+                            })
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(
+                            data.error ||
+                            "No available ambulance found."
+                        );
+                    }
+
+                    const driver = data.driver;
+
+                    const ambulancePosition = [
+                        driver.latitude,
+                        driver.longitude
+                    ];
+
+                    // Ambulance marker
+
+                    L.marker(ambulancePosition)
+                        .addTo(markers)
+                        .bindPopup(
+                            "<b>🚑 Ambulance Location</b><br>" +
+                            "Driver: " + escapeHTML(driver.name) +
+                            "<br>Village: " + escapeHTML(driver.village)
+                        );
+
+                    // Patient marker
+
+                    L.marker(patientPosition)
+                        .addTo(markers)
+                        .bindPopup("<b>📍 Patient Location</b>");
+
+                    // Driver details
+
+                    document.getElementById("driverName").textContent =
+                        driver.name;
+
+                    document.getElementById("driverVillage").textContent =
+                        driver.village;
+
+                    document.getElementById("ambulanceType").textContent =
+                        driver.ambulance_type;
+
+                    document.getElementById("vehicleNumber").textContent =
+                        driver.vehicle_number || "Not provided";
+
+                    const details =
+                        document.getElementById("ambulanceDetails");
+
+                    details.style.display = "block";
+
+                    // Road route
+
+                    if (
+                        data.route_available &&
+                        data.route &&
+                        data.route.geometry
+                    ) {
+
+                        document.getElementById("roadDistance").textContent =
+                            data.route.distance_km + " km";
+
+                        document.getElementById("travelTime").textContent =
+                            data.route.duration_minutes + " minutes";
+
+                        const routeLine = L.geoJSON(
+                            data.route.geometry,
+                            {
+                                style: {
+                                    color: "#087f5b",
+                                    weight: 6,
+                                    opacity: 0.8
+                                }
+                            }
+                        ).addTo(map);
+
+                        const bounds = L.featureGroup([
+                            markers,
+                            routeLine
+                        ]).getBounds();
+
+                        map.fitBounds(bounds, {
+                            padding: [40, 40]
+                        });
+
+                        statusBox.textContent =
+                            "Nearest ambulance found! Road route displayed on the map.";
+
+                    } else {
+
+                        document.getElementById("roadDistance").textContent =
+                            "Road route unavailable";
+
+                        document.getElementById("travelTime").textContent =
+                            "Unavailable";
+
+                        const straightLine = L.polyline(
+                            [
+                                ambulancePosition,
+                                patientPosition
+                            ],
+                            {
+                                color: "#e09b25",
+                                weight: 4,
+                                dashArray: "8, 10"
+                            }
+                        ).addTo(map);
+
+                        map.fitBounds(
+                            L.featureGroup([
+                                markers,
+                                straightLine
+                            ]).getBounds(),
+                            {padding: [40, 40]}
+                        );
+
+                        statusBox.textContent =
+                            "Ambulance found. Road routing service is unavailable. Dashed line shows only a straight-line connection.";
+                    }
+
+                } catch (error) {
+
+                    statusBox.textContent = error.message;
+
+                    if (error.message.includes("No approved ambulance")) {
+                        statusBox.textContent +=
+                            " Please call 112 if this is an emergency.";
+                    }
+
+                } finally {
+
+                    findButton.disabled = false;
+                    findButton.textContent =
+                        "🚑 Find Nearest Ambulance";
+
+                    setTimeout(function() {
+                        map.invalidateSize();
+                    }, 200);
+
+                }
+
+            },
+
+            function(error) {
+
+                let message = "Unable to get your location.";
+
+                if (error.code === 1) {
+                    message =
+                        "Location permission denied. Please allow location access in your browser.";
+                } else if (error.code === 2) {
+                    message =
+                        "Your current location is unavailable. Check your GPS settings.";
+                } else if (error.code === 3) {
+                    message =
+                        "Location request timed out. Please try again.";
+                }
+
+                statusBox.textContent = message;
+
+                findButton.disabled = false;
+                findButton.textContent =
+                    "🚑 Find Nearest Ambulance";
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 20000,
+                maximumAge: 5000
+            }
+        );
+    }
+
+    // ==========================================
+    // SAFE MAP POPUP TEXT
+    // ==========================================
+
+    function escapeHTML(value) {
+        return String(value || "").replace(
+            /[&<>"']/g,
+            function(character) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[character];
+            }
+        );
+    }
+
+</script>
+
+</body>
+</html>

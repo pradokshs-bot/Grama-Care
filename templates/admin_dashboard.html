@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | GramaCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f6;
+            color: #263238;
+        }
+
+        header {
+            background: #087f5b;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 23px;
+        }
+
+        .logout {
+            background: white;
+            color: #087f5b;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #68757a;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card,
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .stat-card h3 {
+            color: #68757a;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 29px;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .section h2 {
+            margin-bottom: 18px;
+            color: #087f5b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e6e9e8;
+            text-align: left;
+        }
+
+        th {
+            background: #e9f5f0;
+        }
+
+        .btn {
+            border: none;
+            padding: 9px 13px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 3px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .approve,
+        .add-btn {
+            background: #087f5b;
+        }
+
+        .reject,
+        .delete {
+            background: #dc3545;
+        }
+
+        .track {
+            background: #1769aa;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5d1;
+            border-radius: 6px;
+            margin-top: 7px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 18px 0;
+            font-weight: normal;
+        }
+
+        .consent input {
+            width: auto;
+            margin-top: 2px;
+        }
+
+        .empty {
+            color: #68757a;
+            padding: 12px 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .tracking-note {
+            background: #e9f5f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            line-height: 1.6;
+            color: #285b49;
+        }
+
+        .map-section {
+            line-height: 1.7;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                margin-top: 20px;
+            }
+
+            .stat-card,
+            .section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>GramaCare | Admin Panel</h2>
+
+    <a href="{{ url_for('admin_logout') }}" class="logout">
+        Logout
+    </a>
+</header>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <p class="subtitle">
+        Manage doctor and ambulance driver registrations from one place.
+    </p>
+
+
+    <!-- ================================= -->
+    <!-- AMBULANCE DRIVER OVERVIEW -->
+    <!-- ================================= -->
+
+    <h2>Ambulance Driver Overview</h2>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Pending Drivers</h3>
+            <p>{{ driver_pending_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Approved Drivers</h3>
+            <p>{{ driver_approved_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected Drivers</h3>
+            <p>{{ driver_rejected_count }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- MANAGE AMBULANCE DRIVERS -->
+    <!-- ================================= -->
+
+    <div class="section">
+
+        <h2>Manage Ambulance Drivers</h2>
+
+        <div class="tracking-note">
+            <strong>GPS Live Tracking:</strong>
+
+            Approved ambulance drivers can log in to their own
+            driver dashboard and start or stop GPS location sharing.
+            The administrator can view actively shared locations
+            through the GramaCare Live Location Map.
+        </div>
+
+        {% if all_drivers %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Village</th>
+                    <th>Vehicle Number</th>
+                    <th>Ambulance Type</th>
+                    <th>Availability</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for driver in all_drivers %}
+
+                <tr>
+
+                    <td>{{ driver.name }}</td>
+
+                    <td>{{ driver.phone }}</td>
+
+                    <td>{{ driver.village }}</td>
+
+                    <td>{{ driver.vehicle_number or 'N/A' }}</td>
+
+                    <td>{{ driver.ambulance_type }}</td>
+
+                    <td>{{ driver.availability }}</td>
+
+                    <td>
+                        <span class="status {{ driver.status|lower }}">
+                            {{ driver.status }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        {% if driver.status == 'Pending' %}
+
+                        <form method="POST"
+                              action="{{ url_for('approve_ambulance', driver_id=driver.id) }}"
+                              style="display:inline;">
+
+                            <button class="btn approve" type="submit">
+                                Approve
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('reject_ambulance', driver_id=driver.id) }}"
+                              style="display:inline;">
+
+                            <button class="btn reject" type="submit">
+                                Reject
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                        <form method="POST"
+                              action="{{ url_for('delete_ambulance_driver', driver_id=driver.id) }}"
+                              style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to permanently delete this ambulance driver?');">
+
+                            <button class="btn delete" type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p class="empty">
+            No ambulance driver registrations found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- DIRECT AMBULANCE REGISTRATION -->
+    <!-- ================================= -->
+
+    <div class="section">
+
+        <h2>Register Ambulance Driver Directly</h2>
+
+        <form method="POST"
+              action="{{ url_for('admin_add_ambulance') }}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Driver Name</label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div>
+                    <label>Mobile Number</label>
+                    <input type="tel"
+                           name="phone"
+                           pattern="[0-9]{10}"
+                           maxlength="10"
+                           required>
+                </div>
+
+                <div>
+                    <label>Village</label>
+                    <input type="text" name="village" required>
+                </div>
+
+                <div>
+                    <label>Vehicle Number</label>
+                    <input type="text" name="vehicle_number">
+                </div>
+
+                <div>
+                    <label>Ambulance Type</label>
+
+                    <select name="ambulance_type" required>
+
+                        <option value="">Select Type</option>
+
+                        <option value="Basic Life Support">
+                            Basic Life Support
+                        </option>
+
+                        <option value="Advanced Life Support">
+                            Advanced Life Support
+                        </option>
+
+                        <option value="Patient Transport">
+                            Patient Transport
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Availability</label>
+
+                    <select name="availability" required>
+
+                        <option value="Available">
+                            Available
+                        </option>
+
+                        <option value="Unavailable">
+                            Unavailable
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <label class="consent">
+
+                <input type="checkbox"
+                       name="consent"
+                       value="yes"
+                       required>
+
+                I confirm that the driver has agreed to display
+                their contact details publicly on GramaCare.
+
+            </label>
+
+            <button type="submit" class="btn add-btn">
+                Register Ambulance Driver
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- DOCTOR OVERVIEW -->
+    <!-- ================================= -->
+
+    <h2>Doctor Overview</h2>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Pending Doctors</h3>
+            <p>{{ doctor_pending_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Approved Doctors</h3>
+            <p>{{ doctor_approved_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected Doctors</h3>
+            <p>{{ doctor_rejected_count }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- MANAGE DOCTORS -->
+    <!-- ================================= -->
+
+    <div class="section">
+
+        <h2>Manage Doctor Registrations</h2>
+
+        <div class="tracking-note">
+
+            <strong>Doctor GPS Live Tracking:</strong>
+
+            Approved doctors can log in using their own
+            doctor account and control GPS sharing from their
+            doctor dashboard. Their location is available for
+            patient discovery when they actively share it.
+
+        </div>
+
+        {% if all_doctors %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Qualification</th>
+                    <th>Registration No.</th>
+                    <th>Phone</th>
+                    <th>Village</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for doctor in all_doctors %}
+
+                <tr>
+
+                    <td>{{ doctor.name }}</td>
+
+                    <td>{{ doctor.specialization }}</td>
+
+                    <td>{{ doctor.qualification }}</td>
+
+                    <td>{{ doctor.registration_number }}</td>
+
+                    <td>{{ doctor.phone }}</td>
+
+                    <td>{{ doctor.village }}</td>
+
+                    <td>
+
+                        <span class="status {{ doctor.status|lower }}">
+                            {{ doctor.status }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {% if doctor.status == 'Pending' %}
+
+                        <form method="POST"
+                              action="{{ url_for('approve_doctor', doctor_id=doctor.id) }}"
+                              style="display:inline;">
+
+                            <button class="btn approve" type="submit">
+                                Approve
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('reject_doctor', doctor_id=doctor.id) }}"
+                              style="display:inline;">
+
+                            <button class="btn reject" type="submit">
+                                Reject
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                        <form method="POST"
+                              action="{{ url_for('delete_doctor', doctor_id=doctor.id) }}"
+                              style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to permanently delete this doctor?');">
+
+                            <button class="btn delete" type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p class="empty">
+            No doctor registrations found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- LIVE LOCATION MAP -->
+    <!-- ================================= -->
+
+    <div class="section map-section">
+
+        <h2>GramaCare Live Location Map</h2>
+
+        <p>
+            View the current locations of doctors and ambulance
+            providers who have actively enabled GPS sharing.
+        </p>
+
+        <br>
+
+        <a href="{{ url_for('live_map') }}"
+           class="btn track">
+
+            Open Live Location Map
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

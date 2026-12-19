@@ -1,10 +1,18 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nearby Hospitals | GramaCare</title>
+
+    <title>Nearby Hospitals - GramaCare</title>
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
 
     <style>
         * {
@@ -14,225 +22,412 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f4f8f5;
-            color: #20352a;
+            background: #f2f8f5;
+            color: #26352e;
         }
 
         header {
-            background: #176b45;
+            background: #16865d;
             color: white;
             padding: 20px;
+            text-align: center;
         }
 
         header h1 {
             margin: 0;
         }
 
-        main {
-            max-width: 850px;
-            margin: 30px auto;
-            padding: 20px;
+        .container {
+            max-width: 950px;
+            margin: 25px auto;
+            padding: 15px;
         }
 
         .panel {
             background: white;
-            padding: 24px;
-            border-radius: 14px;
-            box-shadow: 0 4px 16px #0000000d;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
         }
 
         input {
             width: 100%;
             padding: 13px;
-            margin: 12px 0;
-            border: 1px solid #cbd8cf;
-            border-radius: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-bottom: 12px;
             font-size: 16px;
         }
 
-        button {
-            background: #176b45;
-            color: white;
+        button, .google-button {
+            padding: 12px 18px;
             border: none;
-            padding: 13px 18px;
-            margin: 5px 5px 5px 0;
-            border-radius: 8px;
+            border-radius: 7px;
+            background: #16865d;
+            color: white;
             font-size: 15px;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
         }
 
-        button:hover {
-            background: #105536;
+        button:hover, .google-button:hover {
+            background: #106b49;
+        }
+
+        .gps-button {
+            background: #2563a6;
+            margin-left: 5px;
+        }
+
+        .google-button {
+            background: #db4437;
+            margin-top: 15px;
         }
 
         #status {
-            margin-top: 18px;
-            line-height: 1.6;
+            margin: 18px 0;
+            color: #555;
         }
 
-        a {
-            color: #176b45;
-        }
-
-        .back {
-            display: inline-block;
+        #hospitalMap {
+            height: 400px;
+            width: 100%;
+            border-radius: 10px;
             margin-top: 20px;
+            z-index: 1;
+        }
+
+        .hospital-card {
+            background: white;
+            padding: 16px;
+            margin-top: 14px;
+            border-radius: 9px;
+            border-left: 4px solid #16865d;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.07);
+        }
+
+        .hospital-card h3 {
+            margin-top: 0;
+            color: #16865d;
+        }
+
+        .hospital-card a {
+            color: #16865d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #16865d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            button, .google-button {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+            #hospitalMap {
+                height: 320px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <h1>🌿 GramaCare</h1>
-        <p>Find healthcare near your community</p>
-    </header>
 
-    <main>
-        <section class="panel">
-            <h2>🏥 Nearby Hospitals</h2>
-            <p>Use your location or enter a village name or PIN code.</p>
+<header>
+    <h1>GramaCare</h1>
+    <p>Your Health, Our Priority</p>
+</header>
 
-            <form id="hospitalForm">
-                <label for="place">Village, town or PIN code</label>
-                <input
-                    id="place"
-                    type="text"
-                    placeholder="Example: Davangere or 577001"
-                >
+<div class="container">
 
-                <button type="submit">Search Location</button>
-                <button type="button" id="gpsButton">
-                    Use My Location
-                </button>
-            </form>
+    <div class="panel">
 
-            <div id="status" aria-live="polite">
-                Your hospital search will appear here.
-            </div>
+        <h2>Find Nearby Hospitals</h2>
 
-            <a class="back" href="/">← Back to Home</a>
-        </section>
-    </main>
+        <form id="hospitalForm">
 
-    
+            <input
+                type="text"
+                id="place"
+                placeholder="Enter village, town or PIN code"
+                required
+            >
+
+            <button type="submit">
+                Search Location
+            </button>
+
+            <button
+                type="button"
+                class="gps-button"
+                id="gpsButton"
+            >
+                Use My Location
+            </button>
+
+        </form>
+
+        <div id="status"></div>
+
+        <!-- Google Maps Search -->
+        <a
+            id="googleMapsButton"
+            class="google-button"
+            href="/google-hospitals"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Search Hospitals on Google Maps
+        </a>
+
+        <!-- Map -->
+        <div id="hospitalMap"></div>
+
+        <!-- Hospital Results -->
+        <div id="hospitalResults"></div>
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script>
-    const form = document.getElementById("hospitalForm");
+
     const placeInput = document.getElementById("place");
-    const statusBox = document.getElementById("status");
-    const gpsButton = document.getElementById("gpsButton");
+    const statusDiv = document.getElementById("status");
+    const resultsDiv = document.getElementById("hospitalResults");
+    const googleMapsButton = document.getElementById("googleMapsButton");
 
-    async function searchHospitals(place) {
-        statusBox.replaceChildren();
+    // Initialize map
+    const map = L.map("hospitalMap").setView(
+        [14.4644, 75.9218],
+        12
+    );
 
-        const loading = document.createElement("p");
-        loading.textContent = "Searching nearby hospitals... Please wait.";
-        statusBox.appendChild(loading);
-
-        try {
-            const response = await fetch(
-                "/api/hospitals?place=" + encodeURIComponent(place)
-            );
-
-            const data = await response.json();
-            statusBox.replaceChildren();
-
-            if (!response.ok) {
-                statusBox.textContent =
-                    data.error || "Unable to find hospitals. Please try again.";
-                return;
-            }
-
-            const heading = document.createElement("h3");
-            heading.textContent = "Healthcare facilities near your location";
-            statusBox.appendChild(heading);
-
-            const locationText = document.createElement("p");
-            locationText.textContent = "Location: " + data.location;
-            statusBox.appendChild(locationText);
-
-            if (!data.hospitals || data.hospitals.length === 0) {
-                const message = document.createElement("p");
-                message.textContent =
-                    "No named hospitals or clinics were found within 10 km. Try another nearby village or PIN code.";
-                statusBox.appendChild(message);
-                return;
-            }
-
-            const count = document.createElement("p");
-            count.textContent = "Found " + data.hospitals.length +
-                " healthcare facilities:";
-            statusBox.appendChild(count);
-
-            data.hospitals.forEach(function (hospital) {
-                const card = document.createElement("div");
-                card.style.cssText =
-                    "border:1px solid #d5e3d8;padding:14px;" +
-                    "border-radius:10px;margin:12px 0;background:#fff;";
-
-                const name = document.createElement("h4");
-                name.textContent = "🏥 " + hospital.name;
-                card.appendChild(name);
-
-                const type = document.createElement("p");
-                type.textContent = "Type: " + hospital.type;
-                card.appendChild(type);
-
-                const address = document.createElement("p");
-                address.textContent = "Address: " + hospital.address;
-                card.appendChild(address);
-
-                if (hospital.map_url) {
-                    const link = document.createElement("a");
-                    link.href = hospital.map_url;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-                    link.textContent = "View on OpenStreetMap";
-                    card.appendChild(link);
-                }
-
-                statusBox.appendChild(card);
-            });
-
-        } catch (error) {
-            statusBox.textContent =
-                "Search failed. Check your internet connection and try again.";
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: '&copy; OpenStreetMap contributors'
         }
-    }
+    ).addTo(map);
 
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
+    const markerLayer = L.layerGroup().addTo(map);
+
+    // Update Google Maps link
+    function updateGoogleMapsLink() {
 
         const place = placeInput.value.trim();
 
+        googleMapsButton.href =
+            "/google-hospitals?place=" +
+            encodeURIComponent(place);
+    }
+
+    placeInput.addEventListener(
+        "input",
+        updateGoogleMapsLink
+    );
+
+    // Search hospital API
+    async function searchHospitals(place) {
+
         if (!place) {
-            statusBox.textContent =
-                "Please enter a village, town or PIN code.";
+            statusDiv.textContent = "Please enter a location.";
             return;
         }
 
-        searchHospitals(place);
-    });
+        updateGoogleMapsLink();
 
-    gpsButton.addEventListener("click", function () {
-        if (!navigator.geolocation) {
-            statusBox.textContent =
-                "Location is not supported by this browser. Enter your PIN code instead.";
-            return;
-        }
+        statusDiv.textContent =
+            "Searching for nearby hospitals...";
 
-        statusBox.textContent = "Getting your location...";
+        resultsDiv.innerHTML = "";
+        markerLayer.clearLayers();
 
-        navigator.geolocation.getCurrentPosition(
-            function (position) {
-                const lat = position.coords.latitude;
-                const lon = position.coords.longitude;
+        try {
 
-                searchHospitals(lat + "," + lon);
-            },
-            function () {
-                statusBox.textContent =
-                    "Location permission denied or unavailable. Enter your village or PIN code instead.";
+            const response = await fetch(
+                "/api/hospitals?place=" +
+                encodeURIComponent(place)
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || "Hospital search failed."
+                );
             }
-        );
-    });
+
+            const center = data.center;
+
+            map.setView(
+                [center.lat, center.lon],
+                13
+            );
+
+            if (!data.hospitals || data.hospitals.length === 0) {
+
+                statusDiv.textContent =
+                    "No hospitals found in our OpenStreetMap data. Try Google Maps below.";
+
+                return;
+            }
+
+            statusDiv.textContent =
+                data.total + " healthcare facilities found near " +
+                data.location;
+
+            const bounds = [];
+
+            data.hospitals.forEach(function(hospital) {
+
+                const marker = L.marker([
+                    hospital.lat,
+                    hospital.lon
+                ]).addTo(markerLayer);
+
+                marker.bindPopup(
+                    "<b>" + escapeHTML(hospital.name) + "</b><br>" +
+                    escapeHTML(hospital.address)
+                );
+
+                bounds.push([
+                    hospital.lat,
+                    hospital.lon
+                ]);
+
+                const card = document.createElement("div");
+
+                card.className = "hospital-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = hospital.name;
+
+                const type = document.createElement("p");
+                type.textContent = "Type: " + hospital.type;
+
+                const address = document.createElement("p");
+                address.textContent = "Address: " + hospital.address;
+
+                const link = document.createElement("a");
+                link.href = hospital.map_url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "View on OpenStreetMap";
+
+                card.appendChild(heading);
+                card.appendChild(type);
+                card.appendChild(address);
+                card.appendChild(link);
+
+                resultsDiv.appendChild(card);
+
+            });
+
+            if (bounds.length > 0) {
+                map.fitBounds(bounds, {
+                    padding: [30, 30]
+                });
+            }
+
+        } catch (error) {
+
+            statusDiv.textContent =
+                error.message +
+                " You can also search using Google Maps below.";
+
+        }
+    }
+
+    // Escape text for safe popup HTML
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    // Form submit
+    document.getElementById("hospitalForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const place = placeInput.value.trim();
+
+            searchHospitals(place);
+        });
+
+    // GPS search
+    document.getElementById("gpsButton")
+        .addEventListener("click", function() {
+
+            if (!navigator.geolocation) {
+
+                statusDiv.textContent =
+                    "Your browser does not support GPS.";
+
+                return;
+            }
+
+            statusDiv.textContent =
+                "Getting your location...";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    placeInput.value = lat + "," + lon;
+
+                    updateGoogleMapsLink();
+
+                    searchHospitals(placeInput.value);
+
+                },
+
+                function() {
+
+                    statusDiv.textContent =
+                        "Unable to access your location. Please allow location permission.";
+
+                }
+
+            );
+
+        });
+
+    // Fix map display sizing
+    setTimeout(function() {
+        map.invalidateSize();
+    }, 300);
+
+    updateGoogleMapsLink();
+
 </script>
+
+</body>
+</html>
